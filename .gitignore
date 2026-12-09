@@ -1,0 +1,14 @@
+# Gerado pelo build — nunca subir
+/build
+/app/build
+/.gradle
+local.properties
+*.iml
+
+# ⚠️ CHAVE DE ASSINATURA — NUNCA subir para o GitHub nem para repositório
+# público. Sem ela, as próximas versões não instalam por cima da v1.
+# A keystore fica só no zip entregue diretamente ao Carlos e na cópia de
+# segurança do computador dele.
+/keystore/
+*.keystore
+*.jks

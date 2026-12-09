@@ -1,0 +1,66 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.crsoftware.cidadeemmovimento'
+    compileSdk 34
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    defaultConfig {
+        applicationId 'com.crsoftware.cidadeemmovimento'
+        minSdk 26
+        targetSdk 34
+        versionCode 5
+        versionName '1.4'
+    }
+
+    // Assinatura fixa do projeto (v1 em diante): a mesma chave em todas as versões,
+    // para atualizar o jogo sem precisar desinstalar. A chave fica em keystore/ na raiz do projeto.
+    // ATENÇÃO: a keystore NÃO vai para repositório público (GitHub). Ela só acompanha
+    // o zip entregue diretamente ao Carlos.
+    signingConfigs {
+        padrao {
+            storeFile rootProject.file('keystore/cidade-em-movimento.keystore')
+            storePassword 'cidadeemmovimento'
+            keyAlias 'cidadeemmovimento'
+            keyPassword 'cidadeemmovimento'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.padrao
+        }
+        release {
+            signingConfig signingConfigs.padrao
+            minifyEnabled false
+        }
+    }
+
+    // O lint do Android Studio (verificação de qualidade de código) não roda
+    // neste build offline: o artefato dele não está no repositório local.
+    // O Android Studio do Carlos roda o lint normalmente quando ele abrir
+    // o projeto lá.
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.9.24'
+
+    testImplementation 'junit:junit:4.13.2'
+}
