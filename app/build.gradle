@@ -15,8 +15,8 @@ android {
         applicationId 'com.crsoftware.cidadeemmovimento'
         minSdk 26
         targetSdk 34
-        versionCode 5
-        versionName '1.4'
+        versionCode 6
+        versionName '1.5'
     }
 
     // Assinatura fixa do projeto (v1 em diante): a mesma chave em todas as versões,
@@ -26,9 +26,9 @@ android {
     signingConfigs {
         padrao {
             storeFile rootProject.file('keystore/cidade-em-movimento.keystore')
-            storePassword 'cidadeemmovimento'
+            storePassword System.getenv('KEYSTORE_PASSWORD') ?: ''
             keyAlias 'cidadeemmovimento'
-            keyPassword 'cidadeemmovimento'
+            keyPassword System.getenv('KEYSTORE_PASSWORD') ?: ''
         }
     }
 

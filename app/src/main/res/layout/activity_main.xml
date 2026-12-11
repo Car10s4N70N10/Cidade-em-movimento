@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- v1.3: fundo do menu é a foto do cenário (rua à noite), escurecida
-     para o título e os botões continuarem legíveis. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+     para o título e os botões continuarem legíveis.
+     v1.5: coluna vertical — menu rolável em cima (layout_weight=1) e o
+     banner CR Ads na faixa própria dele no rodapé, sem cobrir nenhum
+     botão. Sem internet/sem anúncio o banner fica GONE, some da coluna
+     e o menu cresce até o fim da tela, sem buraco. O banner só existe
+     nesta tela de menu; na corrida (GameActivity) não há banner. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#0A081E"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
     <ImageView
         android:layout_width="match_parent"
@@ -145,4 +157,74 @@
 
     </LinearLayout>
     </ScrollView>
-</FrameLayout>
+    </FrameLayout>
+
+    <!-- CR Ads oficial: banner de publicidade da C.R Software, na faixa
+         própria dele no rodapé do menu. Começa escondido e só aparece
+         quando houver anúncio ativo (CrAds.kt). -->
+    <LinearLayout
+        android:id="@+id/bannerCrAds"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginRight="10dp"
+        android:layout_marginBottom="6dp"
+        android:background="@drawable/bg_cr_ads"
+        android:clickable="true"
+        android:contentDescription="Publicidade CR Ads"
+        android:focusable="true"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingTop="8dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="8dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/imgCrAds"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginRight="10dp"
+            android:contentDescription="Imagem do anúncio"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="PUBLICIDADE · CR ADS"
+                android:textColor="#64748B"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtCrAdsTitulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#0F172A"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtCrAdsTexto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textColor="#2563EB"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -60,6 +60,11 @@ class MainActivity : Activity() {
             Util.abrirSite(this)
         }
 
+        // CR Ads oficial (v1.5): banner de publicidade só no menu, na
+        // faixa própria do rodapé. Sem internet/sem anúncio, some e o
+        // menu funciona normal. Na corrida não há banner.
+        CrAds.iniciar(this)
+
         // Verificar atualização na abertura (silenciosa: só avisa se houver
         // versão nova; se falhar, o jogo continua normal).
         UpdateChecker.verificarEmSegundoPlano(this) { info ->
